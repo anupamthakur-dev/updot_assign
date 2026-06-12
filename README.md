@@ -60,21 +60,9 @@ Key files and folders:
 - Assets: put static fonts and images in `public/` and reference them via absolute paths (`/fonts/...`, `/images/...`).
 - Carousel: the existing carousel lives under `components/btn/Carousel` and includes items and a `HeadphoneCarousal` component. Follow that pattern for other carousels.
 
-## Development Tips
+## Time constraint
 
-- Linting / formatting: add ESLint / Prettier if not present. Use the project's config files (`eslint.config.mjs`) as the baseline.
-- New pages: add files under `app/` (async server components by default). For client-only behavior add `'use client'` at the top of the file.
-- Environment: if you add env vars, add a `.env.local` and document keys here.
+- due to time constraint i didn't optimize the `useCarousal.ts` custom hook.
+- And didn't able to do additional thing but improve `Banner` for responsive and contrast, Animation of carousal, for smooth animation i have to do it in client side instead SSR.
 
-## Deployment
-
-- Recommended: Vercel (first-class Next.js support). Build command: `pnpm build`. Output is the Next.js production build.
-
-## Next Steps
-
-- Add basic lint and format scripts if desired.
-- Add tests (Jest/Playwright) and CI configuration.
-
----
-
-If you want, I can also add `scripts` to `package.json` (lint, format, preview) or set up a basic GitHub Actions workflow for CI.
+Its fun to doing this Assingment :)
