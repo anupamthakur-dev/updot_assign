@@ -1,26 +1,96 @@
 @import "tailwindcss";
+@font-face {
+  font-family: "Schien sans";
+  src: url('../public/schein_sans/Schein\ Sans.otf');
+}
+@source "../components";
+
 
 :root {
   --background: #ffffff;
+  --background-muted:#f2f2f2;
+  --background-soft:#dddddd;
   --foreground: #171717;
+  --foreground-muted:#555555;
+  --accent:#F67300;
+
 }
 
 @theme inline {
   --color-background: var(--background);
+  --color-background-muted: var(--background-muted);
+  --color-background-soft: var(--background-soft);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-foreground-muted:var(--foreground-muted);
+  --color-accent:var(--accent);
+  --font-sans: var(--font-space-grotesk-sans);
+  --font-saira: var(--font-saira-sans);
+  
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+.shadow-stroke {
+  color: rgba(255, 255, 255, 0); /* Inside fill color */
+  -webkit-text-stroke: 1px #fff; /* Width and color */
 }
+
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Open Sans', 'Helvetica Neue', sans-serif;
+
+}
+
+.font-schien{
+  font-family: "Schien sans", sans-serif;
+}
+
+.banner-content-box{
+  corner-shape: bevel;
+  color: whitesmoke;
+  display: flex;
+  flex-direction: column;
+  align-items: end;
+  justify-content: end;
+  background: radial-gradient(
+    circle 800px at var(--mouse-x, 0%) var(--mouse-y, 50%),
+    #2a1508 0%,
+    #101010 70%,
+    #101010 100%
+  );
+  
+}
+
+.animate-marquee-lr {
+  animation: marquee-lr 3s linear infinite;
+}
+
+@keyframes marquee-lr {
+  from {
+    transform: translateX(-50%);
+  }
+  to {
+    transform: translateX(0%);
+  }
+}
+
+footer{
+   background: radial-gradient(
+    circle 800px at 0% 50%,
+    #2a1508 0%,
+    #101010 70%,
+    #101010 100%
+  );
+  
+}
+
+footer .bevel-cut{
+    width: 100%;
+    height: 20px;
+    background-color: var(--background);
+    border-radius: 10px;
+    corner-bottom-left-shape: bevel;
+    corner-bottom-right-shape: bevel;
+    position: absolute;
+    top: -10px;
 }
